@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrea Cova · Portafolio</title>
+<style>
+/* VOICE: confident studio portfolio, warm and precise — sells design services.
+   IDEA: her CV's red timeline axis — a line with dots and an arrow that the visitor travels along.
+   PICTURE: her portrait inside a navy disc with a giant pink "&" from her monogram.
+   COLOUR and TYPE: CV navy, CV pink, CV red accent on warm paper; Helvetica throughout.
+   LAYOUT: hero split, filterable work grid with lightbox, photo strip, axis timelines, contact band. */
+:root{--navy:#0a2a45;--pink:#f5b8c9;--red:#e5173f;--bg:#fbf7f4;--ink:#0a2a45;--soft:#5b6b7c;--card:#fff;--line:#e6dcd8;--chip:#f3e9e6}
+:root[data-theme=dark]{--bg:#06172a;--ink:#f6eef0;--soft:#a9b6c6;--card:#0d2440;--line:#1d3654;--chip:#12304f;--navy:#0d2440}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06172a;--ink:#f6eef0;--soft:#a9b6c6;--card:#0d2440;--line:#1d3654;--chip:#12304f;--navy:#0d2440}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+[data-lang=es] [lang=en],[data-lang=en] [lang=es]{display:none!important}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:700}
+h2 b{font-weight:300}
+.lede{color:var(--soft);max-width:60ch;margin:14px 0 0;font-size:17px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.logo i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--pink);font-size:24px;font-weight:300}
+:root[data-theme=dark] .logo i{background:var(--pink);color:#0a2a45}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px}
+.links a:hover{background:var(--chip)}
+.tg{display:flex;gap:6px}
+.tg button,.btn,.chip{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:44px;padding:0 16px}
+.tg button{min-width:44px;padding:0 12px;font-weight:700;font-size:14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:860px){.links{display:none}.tg{margin-left:auto}}
+/* hero */
+.hero{overflow:clip;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,18px) clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(42px,6vw,84px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.hero h1 span{display:block;font-weight:300}
+.role{margin:22px 0 0;font-size:clamp(18px,2vw,22px)}
+.role b{color:var(--red)}
+.hero p.lede{font-size:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:0 22px}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em}
+.stats span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
+.pic{position:relative;aspect-ratio:5/6;max-width:520px;width:100%;justify-self:center}
+.disc{position:absolute;inset:22% 4% 0 4%;border-radius:999px 999px 28px 28px;background:var(--navy);overflow:hidden}
+:root[data-theme=dark] .disc{background:#12345a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .disc{background:#12345a}}
+.amp{position:absolute;z-index:1;right:-6%;top:8%;font-size:clamp(200px,27vw,380px);line-height:.75;font-weight:300;color:var(--pink);pointer-events:none}
+.pic img{position:absolute;left:0;right:0;bottom:0;margin:auto;width:100%;height:100%;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 20px 30px rgba(4,14,26,.35))}
+.tag{position:absolute;z-index:3;left:0;bottom:10%;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);font-size:14px;line-height:1.3}
+.tag b{display:block;font-size:15px}
+.tag:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#20b05a;margin-right:6px}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.pic{max-width:380px;order:-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* axis divider — CV timeline */
+.axis{position:relative;height:2px;background:var(--red);margin:26px 0 0;transform-origin:left;transform:scaleX(var(--p,1))}
+.axis:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:11px solid var(--red);border-right:0}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.svc div{background:var(--card);padding:26px 22px 28px}
+.svc svg{width:34px;height:34px;stroke:var(--red);fill:none;stroke-width:1.6}
+.svc h3{font-size:19px;margin:16px 0 8px}
+.svc p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}}
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{all:unset;cursor:pointer;display:block;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(10,42,69,.55)}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:#fff}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card .tx{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.card h3{font-size:18px}
+.card small{display:block;color:var(--red);font-weight:700;font-size:13px;margin-bottom:4px}
+.card .ar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:18px}
+.card.real small:after{content:" · real project";color:var(--soft);font-weight:400}
+[data-lang=es] .card.real small:after{content:" · proyecto real"}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+/* photo strip */
+.photo{background:var(--navy);color:#f6eef0}
+:root[data-theme=dark] .photo{background:#0a1f36}
+.photo .lede{color:#c3cfdc}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:12px;scrollbar-color:var(--pink) transparent}
+.strip button{all:unset;cursor:pointer;flex:none;scroll-snap-align:start;background:#fff;padding:10px 10px 0;border-radius:6px;width:min(300px,72vw);transform:rotate(var(--r));transition:transform .3s}
+.strip button:hover,.strip button:focus-visible{transform:rotate(0) scale(1.03)}
+.strip button:focus-visible{outline:3px solid var(--pink)}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+.strip span{display:block;color:#0a2a45;font-size:13px;padding:10px 2px 12px;font-weight:700}
+.sbtn{display:flex;gap:8px;margin-top:14px}
+.sbtn button{font:inherit;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+/* timeline */
+.tl{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;padding-top:34px}
+.tl:before{content:"";position:absolute;left:0;right:12px;top:8px;height:2px;background:var(--red);transform-origin:left;transform:scaleX(var(--p,1))}
+.tl:after{content:"";position:absolute;right:0;top:2px;border:7px solid transparent;border-left:12px solid var(--red);border-right:0}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.st:before{content:"";position:absolute;left:22px;top:-32px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--bg)}
+.st.now:before{background:var(--bg);border:3px solid var(--red)}
+.st .d{font-size:13px;color:var(--red);font-weight:700}
+.st h3{font-size:19px;margin:6px 0 2px}
+.st .r{font-size:14px;color:var(--soft);margin:0}
+.st p{font-size:14px;margin:10px 0 0}
+.so{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.so a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);text-decoration:none}
+.so a:hover{background:var(--red);color:#fff}
+.so svg{width:17px;height:17px;fill:currentColor}
+.teach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.teach .st{border-left:4px solid var(--pink)}
+.teach .st:before{display:none}
+@media(max-width:960px){.tl{grid-template-columns:1fr;padding:0 0 0 34px}.tl:before{left:8px;right:auto;top:0;bottom:12px;width:2px;height:auto;transform:none}.tl:after{left:2px;right:auto;top:auto;bottom:0;border:7px solid transparent;border-top:12px solid var(--red);border-bottom:0}.st:before{left:-33px;top:22px}.teach{grid-template-columns:1fr}}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:36px}
+.bar{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.bar span{color:var(--soft);font-weight:400}
+.track{height:6px;background:var(--chip);border-radius:9px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--red),var(--pink));border-radius:9px}
+@media(max-width:700px){.sk{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact h2{font-size:clamp(38px,6vw,76px)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.cgrid a{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:#ffffff1f;text-decoration:none;transition:background .25s}
+.cgrid a:hover{background:#fff;color:var(--red)}
+.cgrid svg{width:26px;height:26px;fill:currentColor;flex:none}
+.cgrid b{display:block}
+.cgrid span{font-size:14px;opacity:.85;overflow-wrap:anywhere}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+footer{padding:26px max(5vw,18px);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:none;background:rgba(4,14,26,.9);padding:clamp(10px,3vw,40px);overflow:auto}
+.lb.on{display:grid;place-items:center}
+.lbi{background:var(--card);color:var(--ink);border-radius:20px;max-width:1180px;width:100%;overflow:hidden}
+.lbi img{width:100%;max-height:72vh;object-fit:contain;background:#fff}
+.lbt{padding:20px 24px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:start}
+.lbt h3{font-size:24px}
+.lbt p{margin:8px 0 0;color:var(--soft);max-width:62ch}
+.lbl{display:flex;gap:8px;flex-wrap:wrap}
+.lbn{position:fixed;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#0a2a45;font-size:22px;cursor:pointer;transform:translateY(-50%)}
+.lbx{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0a2a45;font-size:22px;cursor:pointer}
+.prev{left:12px}.next{right:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.axis,.tl:before{--p:1!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.9 5.5 5.5 0 0 0-3.9-1.5C15 2.7 9 2.7 7.4 2.8a5.5 5.5 0 0 0-3.9 1.5A5.5 5.5 0 0 0 2 8.2C1.9 9.7 1.9 14.3 2 15.8a5.4 5.4 0 0 0 1.5 3.9 5.5 5.5 0 0 0 3.9 1.5c1.6.1 7.6.1 9.2 0a5.4 5.4 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.6.1-6.1 0-7.6zm-2.1 9.4a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 5.6 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3.1 3.1 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 1.7-1.7 1.7 1.7 0 0 1-1.7 1.7zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.9 6h-3a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.6 15.6 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 8.1 8zM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6a15.6 15.6 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></symbol>
+<symbol id="be" viewBox="0 0 24 24"><path d="M8.2 11.3a2.2 2.2 0 0 0 1.5-2.1c0-2-1.5-2.7-3.4-2.7H1v11h5.4c2 0 3.9-1 3.9-3.2a2.6 2.6 0 0 0-2.1-3zM3.4 8.3h2.3c.9 0 1.7.3 1.7 1.3s-.6 1.3-1.5 1.3H3.4zm2.6 7.4H3.4v-3h2.7c1.1 0 1.8.5 1.8 1.6s-.8 1.4-1.9 1.4zM15 4.9h5.5v1.3H15zm6.9 8.8c0-2.5-1.4-4.5-4.1-4.5a4.2 4.2 0 0 0-4.3 4.4 4.1 4.1 0 0 0 4.3 4.4 3.6 3.6 0 0 0 3.8-2.7h-2a1.8 1.8 0 0 1-1.8 1.1 1.9 1.9 0 0 1-2.1-2.1h6.1zm-6.1-1.1a1.9 1.9 0 0 1 2-1.8 1.7 1.7 0 0 1 1.8 1.8z"/></symbol>
+<symbol id="ml" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></symbol>
+</svg>
+
+<nav>
+  <a class="logo" href="#top"><i>&amp;</i>ANDREA COVA</a>
+  <div class="links">
+    <a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+    <a href="#trabajos"><span lang="es">Trabajos</span><span lang="en">Work</span></a>
+    <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+    <a href="#estudios"><span lang="es">Estudios</span><span lang="en">Education</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </div>
+  <div class="tg">
+    <button id="lang" aria-label="Cambiar idioma / Change language"><span lang="es">EN</span><span lang="en">ES</span></button>
+    <button id="theme" aria-label="Modo claro u oscuro / Light or dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>Andrea Carolina<span>Cova López</span></h1>
+    <p class="role"><span lang="es">Diseñadora integral · <b>Head of Design</b> en 3mit</span><span lang="en">Multidisciplinary designer · <b>Head of Design</b> at 3mit</span></p>
+    <p class="lede"><span lang="es">Convierto ideas en marcas, campañas e interfaces que se ven bien y funcionan. Mi estándar nunca es un simple “ok”: cada proyecto tiene que terminar en un “wow”.</span><span lang="en">I turn ideas into brands, campaigns and interfaces that look great and work. My standard is never a simple “ok”: every project has to end in a “wow”.</span></p>
+    <div class="cta">
+      <a class="btn p" href="https://wa.me/56941306005?text=Hola%20Andrea%2C%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto"><svg><use href="#wa"/></svg><span lang="es">Cotiza por WhatsApp</span><span lang="en">Get a quote on WhatsApp</span></a>
+      <a class="btn" href="#trabajos"><span lang="es">Ver trabajos</span><span lang="en">See my work</span> →</a>
+    </div>
+    <div class="stats">
+      <div><b>10+</b><span lang="es">años en equipos corporativos</span><span lang="en">years in corporate teams</span></div>
+      <div><b>12+</b><span lang="es">años como freelance</span><span lang="en">years freelancing</span></div>
+      <div><b>60+</b><span lang="es">tiendas con una campaña mía</span><span lang="en">stores running one campaign of mine</span></div>
+      <div><b>2</b><span lang="es">cátedras universitarias de diseño</span><span lang="en">university design chairs</span></div>
+    </div>
+  </div>
+  <div class="pic">
+    <div class="amp" aria-hidden="true">&amp;</div><div class="disc"></div>
+    <img src="img/andrea.webp" alt="Retrato de Andrea Cova">
+    <div class="tag"><b lang="es">Disponible para proyectos</b><b lang="en">Available for projects</b><span lang="es">Chile · Venezuela · remoto</span><span lang="en">Chile · Venezuela · remote</span></div>
+  </div>
+</header>
+
+<section class="band" id="servicios"><div class="wrap">
+  <h2 class="rv"><span lang="es">Lo que puedo hacer <b>por tu marca</b></span><span lang="en">What I can do <b>for your brand</b></span></h2>
+  <div class="axis" data-axis></div>
+  <div class="svc rv" id="svc"></div>
+</div></section>
+
+<section class="band" id="trabajos" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><span lang="es">Trabajos <b>seleccionados</b></span><span lang="en">Selected <b>work</b></span></h2>
+  <p class="lede"><span lang="es">Marcas, campañas para retail en Chile y Latinoamérica, packaging e interfaces. Toca cualquier proyecto para verlo en grande.</span><span lang="en">Brands, retail campaigns across Chile and Latin America, packaging and interfaces. Tap any project to see it large.</span></p>
+  <div class="filters" id="filters" role="group"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band photo" id="foto"><div class="wrap">
+  <h2 class="rv"><span lang="es">Fotografía <b>de producto y marca</b></span><span lang="en">Product &amp; brand <b>photography</b></span></h2>
+  <p class="lede"><span lang="es">Sesiones para marcas de lentes, belleza, gastronomía y turismo, además de proyectos personales.</span><span lang="en">Shoots for eyewear, beauty, food and tourism brands, plus personal projects.</span></p>
+  <div class="strip" id="strip"></div>
+  <div class="sbtn"><button id="sp" aria-label="Anterior">←</button><button id="sn" aria-label="Siguiente">→</button></div>
+</div></section>
+
+<section class="band" id="experiencia"><div class="wrap">
+  <h2 class="rv"><span lang="es">Experiencia <b>laboral</b></span><span lang="en">Work <b>experience</b></span></h2>
+  <div class="tl" id="exp" style="--n:5"></div>
+  <div class="teach" id="teach"></div>
+</div></section>
+
+<section class="band" id="estudios" style="padding-top:0"><div class="wrap">
+  <h2 class="rv"><span lang="es">Estudios <b>realizados</b></span><span lang="en">Academic <b>background</b></span></h2>
+  <div class="tl" id="edu" style="--n:4"></div>
+  <h2 class="rv" style="margin-top:80px;font-size:clamp(26px,3.4vw,38px)"><span lang="es">Herramientas y <b>habilidades</b></span><span lang="en">Tools &amp; <b>skills</b></span></h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+  <h2><span lang="es">¿Hacemos algo <b>increíble</b> juntos?</span><span lang="en">Shall we make something <b>amazing</b>?</span></h2>
+  <p class="lede" style="color:#ffe4ea"><span lang="es">Escríbeme con tu idea y te respondo con una propuesta.</span><span lang="en">Send me your idea and I'll come back with a proposal.</span></p>
+  <div class="cgrid">
+    <a href="https://wa.me/56941306005"><svg><use href="#wa"/></svg><div><b>WhatsApp Chile</b><span>+56 9 4130 6005</span></div></a>
+    <a href="https://wa.me/584242049784"><svg><use href="#wa"/></svg><div><b>WhatsApp Venezuela</b><span>+58 424 204 9784</span></div></a>
+    <a href="mailto:andreacovadg@gmail.com"><svg><use href="#ml"/></svg><div><b>Email</b><span>andreacovadg@gmail.com</span></div></a>
+    <a href="https://www.instagram.com/andreacovadg/"><svg><use href="#ig"/></svg><div><b>Instagram</b><span>@andreacovadg</span></div></a>
+    <a href="https://www.linkedin.com/in/andreacovadg/"><svg><use href="#li"/></svg><div><b>LinkedIn</b><span>Andrea Cova DG</span></div></a>
+    <a href="https://www.behance.net/andreacovaDG"><svg><use href="#be"/></svg><div><b>Behance</b><span>Andrea Cova</span></div></a>
+  </div>
+</div></section>
+<footer><span>© 2026 Andrea Carolina Cova López</span><span lang="es">Diseñado con obsesión por el detalle.</span><span lang="en">Designed with an obsession for detail.</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Proyecto">
+  <button class="lbx" id="lbx" aria-label="Cerrar">✕</button>
+  <button class="lbn prev" id="lbp" aria-label="Anterior">←</button>
+  <button class="lbn next" id="lbn" aria-label="Siguiente">→</button>
+  <div class="lbi"><img id="lbimg" alt=""><div class="lbt"><div><small id="lbc" style="color:var(--red);font-weight:700"></small><h3 id="lbh"></h3><p id="lbd"></p></div><div class="lbl" id="lbl"></div></div></div>
+</div>
+
+<script>
+{
+const R=document.documentElement;
+const L=()=>R.dataset.lang;
+const t=o=>o[L()]||o.es;
+const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){v=null}return v};
+const sl=store('ac-lang');if(sl)R.dataset.lang=sl,R.lang=sl;
+const st=store('ac-theme');if(st)R.dataset.theme=st;
+
+const SV=[
+ ['M4 20h16M6 16l6-12 6 12M8.5 11h7',{es:'Branding e identidad',en:'Branding & identity'},{es:'Logos, rebranding, paletas, tipografía y manuales para marcas que se recuerdan.',en:'Logos, rebrands, palettes, type and guidelines for brands people remember.'}],
+ ['M3 11v2l13 5V6zM16 9a3 3 0 0 1 0 6M6 13l1 6h3l-1-5',{es:'Campañas 360',en:'360° campaigns'},{es:'Material POP, prensa, web y redes con un mismo concepto, del punto de venta a la pantalla.',en:'POP, print, web and social under one idea, from store shelf to screen.'}],
+ ['M5 3h14v18H5zM9 18h6M5 7h14',{es:'Diseño UX/UI',en:'UX/UI design'},{es:'Sitios, apps y e-commerce: investigación, prototipos en Figma e interfaces finales.',en:'Sites, apps and e-commerce: research, Figma prototypes and final UI.'}],
+ ['M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',{es:'Packaging',en:'Packaging'},{es:'Envases y productos que destacan en anaquel, listos para imprenta.',en:'Packs and products that stand out on shelf, print-ready.'}],
+ ['M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',{es:'Fotografía y edición',en:'Photography & editing'},{es:'Producto, gastronomía, belleza y lifestyle, con retoque profesional.',en:'Product, food, beauty and lifestyle, professionally retouched.'}],
+ ['M3 5h18v14H3zM3 5l9 7 9-7',{es:'Email marketing',en:'Email marketing'},{es:'Diseño y programación de correos, con pruebas A/B para vender más.',en:'Email design and build, A/B tested to sell more.'}],
+ ['M4 4h16v12H8l-4 4zM8 9h8M8 12h5',{es:'Redes sociales',en:'Social media'},{es:'Contenido, piezas y gestión de comunidad con estrategia digital.',en:'Content, assets and community management with a digital strategy.'}],
+ ['M2 7l10-4 10 4-10 4zM6 9v5c0 2 3 3 6 3s6-1 6-3V9',{es:'Diseño instruccional',en:'Instructional design'},{es:'Cursos y materiales formativos claros, de quien enseña diseño en la universidad.',en:'Clear training courses and materials, from a university design lecturer.'}]
+];
+const W=[
+ {i:'cookielab',c:'branding',t:'The Cookie Lab Ccs',k:{es:'Branding',en:'Branding'},d:{es:'Rediseño de marca: antes y ahora, logo principal y secundario, paleta, tipografía y aplicaciones.',en:'Brand redesign: before and after, primary and secondary logos, palette, type and applications.'},l:[['Behance','https://www.behance.net/gallery/91289061/The-Cookie-Lab-CCS']]},
+ {i:'comca',c:'branding',t:'COMCA',k:{es:'Rebranding',en:'Rebranding'},d:{es:'Rebranding completo: logo, sistema tipográfico, escala de grises y uniformes.',en:'Full rebrand: logo, type system, greyscale palette and uniforms.'}},
+ {i:'soto',c:'branding',t:'Soto Global Group',k:{es:'Señalética',en:'Wayfinding'},d:{es:'Sistema de señalética de seguridad e instalaciones con iconografía propia.',en:'Safety and facilities signage system with custom icons.'}},
+ {i:'cookielab2',c:'branding',t:'The Cookie Lab Ccs',k:{es:'Aplicaciones de marca',en:'Brand applications'},d:{es:'La marca en empaques, uniformes, stickers y punto de venta.',en:'The brand on packaging, uniforms, stickers and point of sale.'}},
+ {i:'hotspot',c:'campanas',t:'DBS Beauty Store · Hot Spot',k:{es:'Campaña 360',en:'360° campaign'},d:{es:'“Hot Spot del mes” para DBS Beauty Store: mueble en tienda, render, web y anuncios en redes. Se usó en más de 60 tiendas de Chile.',en:'DBS Beauty Store “Hot Spot of the month”: in-store stand, render, web and social ads. Used in 60+ stores across Chile.'},l:[['Behance','https://www.behance.net/gallery/79490237/Amazing-PALETTES']]},
+ {i:'makeup',c:'campanas',t:'Tiendas Makeup',k:{es:'Campaña nacional',en:'National campaign'},d:{es:'Campañas nacionales en Chile para productos cruelty free y la marca ELF: vitrinas, POP y digital.',en:'National Chilean campaigns for cruelty-free products and ELF: windows, POP and digital.'}},
+ {i:'makeup32',c:'campanas',t:'Tiendas Makeup · 3x2',k:{es:'Campaña 360',en:'360° campaign'},d:{es:'Campaña de 3x2 en brochas con ilustraciones propias, de las redes a la tienda.',en:'3-for-2 brushes campaign with custom illustrations, from social to store.'}},
+ {i:'campana',c:'campanas',t:'Ronson · papelillos',k:{es:'Campaña 360',en:'360° campaign'},d:{es:'Campaña de papelillos: material POP, avisos de prensa y redes sociales.',en:'Rolling-paper campaign: POP material, press ads and social media.'}},
+ {i:'ronson',c:'campanas',t:'Ronson LA',k:{es:'Campañas digitales',en:'Digital campaigns'},d:{es:'Banners web, imágenes para redes y anuncios para Ronson Latinoamérica.',en:'Web banners, social images and ads for Ronson Latin America.'}},
+ {i:'zippo',c:'campanas',t:'Zippo LA',k:{es:'Campañas digitales',en:'Digital campaigns'},d:{es:'Banners, redes sociales y anuncios para Zippo Chile.',en:'Banners, social media and ads for Zippo Chile.'}},
+ {i:'xray',c:'campanas',t:'X RAY',k:{es:'Campaña',en:'Campaign'},d:{es:'Logo e imágenes de campaña para una bebida energética, pensadas para anuncios y portadas de Spotify.',en:'Logo and campaign images for an energy drink, built for ads and Spotify covers.'}},
+ {i:'encendedores',c:'packaging',t:'Ronson · encendedores',k:{es:'Packaging',en:'Packaging'},d:{es:'Colecciones de encendedores y rediseño del envase “Gas Lighter Refill”.',en:'Lighter collections and the redesign of the “Gas Lighter Refill” can.'}},
+ {i:'textiles',c:'packaging',t:'Textiles',k:{es:'Branding textil',en:'Textile branding'},d:{es:'Diseños y mockups para poleras y mascarillas.',en:'Designs and mockups for t-shirts and face masks.'}},
+ {i:'afrocafe',c:'ilustracion',t:'Afrocafé',k:{es:'Ilustración',en:'Illustration'},d:{es:'Ilustraciones y lettering a mano para la cafetería Afrocafé en Santiago de Chile (2019).',en:'Hand illustration and lettering for Afrocafé coffee shop in Santiago, Chile (2019).'}},
+ {i:'3mitdev',c:'uxui',r:1,t:'3mit.dev',k:{es:'UX/UI',en:'UX/UI'},d:{es:'Diseño UX/UI del sitio de 3mit, de Figma a producción.',en:'UX/UI design of the 3mit website, from Figma to production.'},l:[['3mit.dev','http://3mit.dev/']]},
+ {i:'altura',c:'uxui',r:1,t:'Inmobiliaria Altura',k:{es:'UX/UI',en:'UX/UI'},d:{es:'La idea frente a la implementación final del sitio móvil de una inmobiliaria chilena.',en:'The concept next to the final build of a Chilean real-estate mobile site.'},l:[['Figma','https://www.figma.com/proto/cWpoOMKcYcZAPAzo9030Ph/Altura-Versi%C3%B3n-3?node-id=284%3A262&scaling=contain&page-id=0%3A1&starting-point-node-id=48%3A628'],['ialtura.cl','https://ialtura.cl/']]},
+ {i:'sii',c:'uxui',t:{es:'App de impuestos chilena',en:'Chilean tax app'},k:{es:'UX/UI · ejercicio',en:'UX/UI · concept'},d:{es:'Rediseño de la plataforma del SII como proyecto creativo personal (Coderhouse).',en:'Redesign of Chile’s SII tax platform as a personal creative project (Coderhouse).'},l:[['Behance','https://www.behance.net/gallery/148347551/Rediseno-de-la-plataforma-del-SII-Proyecto-Coderhouse'],['Figma','https://www.figma.com/proto/ri35BaCQwjTCHYkHvNBs8v?kind=&node-id=1-3&page-id=0%3A1&scaling=scale-down&show-proto-sidebar=1&starting-point-node-id=1%3A3']]},
+ {i:'mermeladas',c:'uxui',t:{es:'E-commerce de mermeladas',en:'Jam e-commerce'},k:{es:'UX/UI · ejercicio',en:'UX/UI · concept'},d:{es:'Tienda online de mermeladas, del UX writing al prototipo.',en:'Online jam store, from UX writing to prototype.'},l:[['Behance','https://www.behance.net/gallery/155558493/Entrega-final-UX-Writing'],['Figma','https://www.figma.com/proto/w2eccGBANkqPxpsrK7jgyx?kind=&node-id=6-312&page-id=0%3A1&scaling=scale-down&show-proto-sidebar=1&starting-point-node-id=6%3A312']]},
+ {i:'email1',c:'email',t:{es:'Email marketing · pruebas A/B',en:'Email marketing · A/B tests'},k:{es:'Diseño y programación',en:'Design & build'},d:{es:'Correos de moda y joyería con variantes A/B para medir qué vende más.',en:'Fashion and jewellery emails with A/B variants to learn what sells.'}},
+ {i:'email2',c:'email',t:'Email marketing',k:{es:'Diseño y programación',en:'Design & build'},d:{es:'Newsletters para Zippo, retail y salud: lanzamientos, ofertas y novedades.',en:'Newsletters for Zippo, retail and health: launches, offers and news.'}}
+];
+const CAT=[['all',{es:'Todo',en:'All'}],['branding',{es:'Branding',en:'Branding'}],['campanas',{es:'Campañas',en:'Campaigns'}],['packaging',{es:'Packaging y textil',en:'Packaging & textile'}],['uxui',{es:'UX/UI',en:'UX/UI'}],['email',{es:'Email',en:'Email'}],['ilustracion',{es:'Ilustración',en:'Illustration'}]];
+const PH=[['orion1','Monica Mendez Design'],['orion2','Monica Mendez Design'],['beauty1','Beauty Studio 360°'],['dbs','DBS Beauty Store'],['beauty2','Beauty Studio 360°'],['quinch1','Fundo Quincheumo'],['quinch2','Fundo Quincheumo'],['dolce1','Dolce & Speziato'],['dolce2','Dolce & Speziato'],['choroni1','La Posada de Choroní'],['choroni2','La Posada de Choroní'],['animal1',{es:'Animales',en:'Wildlife'}],['animal2',{es:'Animales',en:'Wildlife'}],['stgo1','Santiago en fotos'],['stgo2','Santiago en fotos']];
+const ls=q=>'https://www.linkedin.com/search/results/companies/?keywords='+encodeURIComponent(q);
+const EX=[
+ {d:{es:'Dic. 2017 – Nov. 2018',en:'Dec. 2017 – Nov. 2018'},n:'VGroup SpA',r:{es:'Diseñadora gráfica e instruccional',en:'Instructional & graphic designer'},p:{es:'Diseño instruccional y piezas gráficas para formación corporativa.',en:'Instructional design and graphics for corporate training.'},w:'https://www.vgroup.cl',li:ls('VGroup Chile')},
+ {d:{es:'Nov. 2018 – Mar. 2020',en:'Nov. 2018 – Mar. 2020'},n:'Empresas DBS',r:{es:'Diseñadora gráfica',en:'Graphic designer'},p:{es:'DBS Beauty Store, Makeup, Beauty Studio 360 y Prismology: campañas nacionales y redes.',en:'DBS Beauty Store, Makeup, Beauty Studio 360 and Prismology: national campaigns and social.'},w:'https://www.dbsbeautystore.cl',li:ls('Empresas DBS')},
+ {d:{es:'Ene. 2021 – Oct. 2021',en:'Jan. 2021 – Oct. 2021'},n:'ENKO SpA',r:{es:'Diseñadora gráfica',en:'Graphic designer'},p:{es:'Ronson Latinoamérica y Zippo Chile: campañas digitales, POP y packaging.',en:'Ronson Latin America and Zippo Chile: digital campaigns, POP and packaging.'},li:ls('ENKO SpA')},
+ {d:{es:'Oct. 2021 – Abr. 2022',en:'Oct. 2021 – Apr. 2022'},n:'Glam&Co',r:{es:'Diseñadora gráfica',en:'Graphic designer'},p:{es:'Piezas para la mayor cadena de peluquerías de Chile.',en:'Design for Chile’s largest hair-salon chain.'},ig:'https://www.instagram.com/glamco_chile/',li:ls('Glam&Co')},
+ {d:{es:'Dic. 2023 – hoy',en:'Dec. 2023 – present'},now:1,n:'3mit',r:{es:'Head of Design · diseño digital',en:'Head of Design · digital design'},p:{es:'Lidero el diseño de una consultora Partner Gold de Odoo: web, UX/UI y marca.',en:'I lead design at an Odoo Gold Partner consultancy: web, UX/UI and brand.'},w:'https://www.3mit.net',li:ls('3MIT')}
+];
+const TE=[
+ {d:{es:'Mar. 2023 – hoy',en:'Mar. 2023 – present'},n:'Instituto de Diseño de Caracas',r:{es:'Profesora de Fundamentos del Diseño',en:'Professor of Design Fundamentals'},li:ls('Instituto de Diseño de Caracas')},
+ {d:{es:'Sep. 2024 – hoy',en:'Sep. 2024 – present'},n:'Universidad Monteávila',r:{es:'Profesora en Comunicación Social',en:'Professor of Social Communication'},w:'https://www.uma.edu.ve',ig:'https://www.instagram.com/monteavila/',li:ls('Universidad Monteávila')}
+];
+const ED=[
+ {d:{es:'Sep. 2005 – Jul. 2010',en:'Sep. 2005 – Jul. 2010'},n:'Colegio Madre del Divino Pastor',r:{es:'Bachiller en Ciencias',en:'High school diploma, Science'},li:ls('Colegio Madre del Divino Pastor')},
+ {d:{es:'Mar. 2013 – Feb. 2016',en:'Mar. 2013 – Feb. 2016'},n:'Instituto de Diseño de Caracas',r:{es:'Título: Diseñadora gráfica',en:'Degree: Graphic designer'},li:ls('Instituto de Diseño de Caracas')},
+ {d:{es:'Sep. 2021 – Sep. 2022',en:'Sep. 2021 – Sep. 2022'},n:'Coderhouse',r:{es:'Certificado: Diseñadora UX/UI',en:'Certificate: UX/UI designer'},w:'https://www.coderhouse.com',li:ls('Coderhouse')},
+ {d:{es:'Mar. 2025 – Jul. 2027',en:'Mar. 2025 – Jul. 2027'},now:1,n:'Universidad Metropolitana',r:{es:'Educación, mención Gerencia (en curso)',en:'Education, major in Management (in progress)'},w:'https://www.unimet.edu.ve',li:ls('Universidad Metropolitana (VE)')}
+];
+const SK=[['Adobe Illustrator',100],['Adobe Photoshop',100],['Adobe Lightroom',100],['Adobe InDesign',100],['Google Workspace',100],['Figma',70],['Adobe XD',70],[{es:'Redacción de contenidos',en:'Content writing'},100],[{es:'Gestión de redes sociales',en:'Social media management'},90],[{es:'Fotografía y edición',en:'Photography & editing'},90],['Email marketing',60],[{es:'Inglés · B2',en:'English · B2'},75]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tx=v=>typeof v==='string'?v:t(v);
+const ico=(id,href,lab)=>href?`<a href="${esc(href)}" aria-label="${esc(lab)}" title="${esc(lab)}"><svg><use href="#${id}"/></svg></a>`:'';
+let cat='all',list=W,cur=0;
+
+function render(){
+ document.getElementById('svc').innerHTML=SV.map(s=>`<div><svg viewBox="0 0 24 24"><path d="${s[0]}"/></svg><h3>${t(s[1])}</h3><p>${t(s[2])}</p></div>`).join('');
+ document.getElementById('filters').innerHTML=CAT.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${t(c[1])}</button>`).join('');
+ list=cat==='all'?W:W.filter(w=>w.c===cat);
+ document.getElementById('grid').innerHTML=list.map((w,i)=>`<button class="card rv in${w.r?' real':''}" data-i="${i}"><div class="im"><img loading="lazy" src="img/t_${w.i}.jpg" alt="${esc(tx(w.t))}"></div><div class="tx"><div><small>${esc(t(w.k))}</small><h3>${esc(tx(w.t))}</h3></div><span class="ar">↗</span></div></button>`).join('');
+ document.getElementById('strip').innerHTML=PH.map((p,i)=>`<button data-p="${i}" style="--r:${[-2,1.5,-1,2,-1.5][i%5]}deg"><img src="img/p_${p[0]}.jpg" alt="${esc(tx(p[1]))}"><span>${esc(tx(p[1]))}</span></button>`).join('');
+ const stop=e=>`<div class="st${e.now?' now':''}"><div class="d">${esc(t(e.d))}</div><h3>${esc(e.n)}</h3><p class="r">${esc(t(e.r))}</p>${e.p?`<p>${esc(t(e.p))}</p>`:''}<div class="so">${ico('web',e.w,'Web')}${ico('ig',e.ig,'Instagram')}${ico('li',e.li,'LinkedIn')}</div></div>`;
+ document.getElementById('exp').innerHTML=EX.map(stop).join('');
+ document.getElementById('teach').innerHTML=TE.map(stop).join('');
+ document.getElementById('edu').innerHTML=ED.map(stop).join('');
+ document.getElementById('sk').innerHTML=SK.map(s=>`<div><div class="bar">${esc(tx(s[0]))}<span>${s[1]}%</span></div><div class="track"><i style="--w:${s[1]}%"></i></div></div>`).join('');
+}
+render();
+
+const lb=document.getElementById('lb');let mode='w';
+function open(i,m){mode=m;cur=i;const n=m==='w'?list.length:PH.length;cur=(i+n)%n;
+ const img=document.getElementById('lbimg');
+ if(m==='w'){const w=list[cur];img.src=`img/w_${w.i}.jpg`;img.alt=tx(w.t);document.getElementById('lbc').textContent=t(w.k);document.getElementById('lbh').textContent=tx(w.t);document.getElementById('lbd').textContent=t(w.d);
+  document.getElementById('lbl').innerHTML=(w.l||[]).map(l=>`<a class="btn" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')+`<a class="btn p" href="https://wa.me/56941306005?text=${encodeURIComponent((L()==='es'?'Hola Andrea, quiero algo como ':'Hi Andrea, I want something like ')+tx(w.t))}"><svg><use href="#wa"/></svg>${L()==='es'?'Quiero algo así':'I want this'}</a>`;}
+ else{const p=PH[cur];img.src=`img/p_${p[0]}.jpg`;img.alt=tx(p[1]);document.getElementById('lbc').textContent=L()==='es'?'Fotografía':'Photography';document.getElementById('lbh').textContent=tx(p[1]);document.getElementById('lbd').textContent='';document.getElementById('lbl').innerHTML='';}
+ lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus();}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;render();return}
+ const k=e.target.closest('.card');if(k){open(+k.dataset.i,'w');return}
+ const p=e.target.closest('[data-p]');if(p){open(+p.dataset.p,'p');return}
+});
+document.getElementById('lbx').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.getElementById('lbp').onclick=()=>open(cur-1,mode);
+document.getElementById('lbn').onclick=()=>open(cur+1,mode);
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1,mode);if(e.key==='ArrowRight')open(cur+1,mode)});
+const strip=document.getElementById('strip');
+document.getElementById('sp').onclick=()=>strip.scrollBy({left:-strip.clientWidth*.8,behavior:'smooth'});
+document.getElementById('sn').onclick=()=>strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'});
+
+document.getElementById('lang').onclick=()=>{const n=L()==='es'?'en':'es';R.dataset.lang=n;R.lang=n;store('ac-lang',n);render();};
+document.getElementById('theme').onclick=()=>{const dark=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;const n=dark?'light':'dark';R.dataset.theme=n;store('ac-theme',n);};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lines=()=>document.querySelectorAll('.axis,.tl');
+const onScroll=()=>lines().forEach(el=>{const r=el.getBoundingClientRect(),h=innerHeight;el.style.setProperty('--p',Math.max(.04,Math.min(1,(h-r.top)/(h*.6))).toFixed(3))});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scroll',onScroll,{passive:true});onScroll();}
+}
+</script>
+</body>
+</html>

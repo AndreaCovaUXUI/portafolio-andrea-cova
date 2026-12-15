@@ -14,7 +14,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:17px;line-height:1.55}
-h1,h2,h3{font-family:'Archivo',Arial,sans-serif;margin:0}
+h1,h2,h3{font-family:'Archivo',Arial,sans-serif;margin:0;text-wrap:balance}
+p,li,.tt,.s{text-wrap:pretty}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .eyebrow{font-family:'Archivo',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin:0 0 14px}
@@ -254,11 +255,25 @@ function setLock() {
   t2.removeAttribute('href'); t2.classList.add('locked');
   const ms = UNLOCK - Date.now();
   const h = Math.floor(ms / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
-  t2.querySelector('.go').textContent = '🔒 Bloqueada · se abre en ' + (h > 0 ? h + ' h ' : '') + mi + ' min';
-  document.getElementById('lockNote').textContent = 'ESTRENO Clase 2 se desbloquea el miércoles 16 de diciembre a las 11:00 a. m. (hora de Venezuela).';
+  t2.querySelector('.go').textContent = '🔒 Bloqueada · se abre en ' + (h > 0 ? h + '\u00A0h ' : '') + mi + '\u00A0min';
+  document.getElementById('lockNote').textContent = 'ESTRENO Clase 2 se desbloquea el miércoles 16 de diciembre a las 11:00\u00A0a.\u00A0m. (hora de\u00A0Venezuela).';
  }
 }
 setLock(); setInterval(setLock, 30000);
+
+// Sin viudas: une las dos últimas palabras de cada texto con un espacio que no se corta
+function sinViudas(root){
+ root.querySelectorAll('h2,h3,p,li,.tt,.tg,.go,.btn').forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
+  while(n=w.nextNode()){if(n.nodeValue.trim())last=n;}
+  if(!last)return;
+  const t=last.nodeValue.replace(/\s+$/,'');
+  const i=t.lastIndexOf(' ');
+  if(i>0&&t.slice(i+1).length<16)last.nodeValue=t.slice(0,i)+'\u00A0'+t.slice(i+1)+last.nodeValue.slice(t.length);
+ });
+}
+sinViudas(document.body);
+
 </script>
 </body>
 </html>

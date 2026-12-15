@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESTRENO Clase 2 · Técnicas de Composición Visual</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..900&family=Inter:wght@300..700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B1F0D;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;margin:0}
+#stage>section:not(.cur){display:none!important}
+#stage p{margin:0}
+#stage ul{margin:0}
+#stage img{max-width:none}
+/* ---- deck ---- */
+section{padding:128px;background:#F6F5F1;color:#14180F;font-family:'Inter',Arial,sans-serif}
+section.foot{padding:128px 128px 160px}
+section.paper{background:#ECE8DF}
+section.dark{background:#0F2A12;color:#F3F1EA}
+section.vc{display:flex;flex-direction:column;justify-content:center}
+section.accent{background:#2F6E22;color:#F6F5F1;display:flex;flex-direction:column;justify-content:center}
+h1,h2,h3{font-family:'Archivo',Arial,sans-serif;margin:0}
+p{margin:0}
+h1{font-size:120px;font-weight:900;line-height:1.05;letter-spacing:-0.02em}
+h1.thin{font-weight:300}
+h2{font-size:72px;font-weight:800;line-height:1.08;letter-spacing:-0.01em;margin:0 0 28px}
+h3{font-size:32px;font-weight:800;line-height:1.2}
+.eyebrow{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#2F6E22;margin:0 0 24px}
+.dark .eyebrow{color:#8FD16F}
+.accent .eyebrow{color:#CDEBB8}
+.lead{font-size:32px;line-height:1.45;color:#3F4A3A}
+.dark .lead{color:#C9D8C2}
+.accent .lead{color:#E6F0DF}
+.small{font-size:26px;line-height:1.45;color:#4A5545}
+.dark .small{color:#C9D8C2}
+
+/* footer */
+.footer{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;align-items:center;justify-content:space-between}
+.footer p{font-size:24px;color:#5B6656}
+.footer .fl{display:flex;align-items:center;gap:16px}
+.footer.light p{color:#B5C7AE}
+.accent .footer p{color:#DCEBD4}
+.footer.light img{background:#F6F5F1;border-radius:8px}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@keyframes pop{from{opacity:0;transform:scale(0.2)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes drift{from{opacity:0;transform:translateX(80px) rotate(-8deg)}}
+.r1{animation:rise .7s cubic-bezier(.2,.7,.2,1) .05s both}
+.r2{animation:rise .7s cubic-bezier(.2,.7,.2,1) .18s both}
+.r3{animation:rise .7s cubic-bezier(.2,.7,.2,1) .32s both}
+.r4{animation:rise .7s cubic-bezier(.2,.7,.2,1) .46s both}
+.r5{animation:rise .7s cubic-bezier(.2,.7,.2,1) .6s both}
+.pop{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+.ln{animation:fade .9s ease .1s both}
+.fragment{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+.fragment.visible{opacity:1;transform:none}
+
+/* cover + closing */
+.cover-bg{position:absolute;right:0;top:0;width:800px;height:1080px;opacity:.75;animation:fade 1.2s ease both}
+.cover-mark{position:absolute;left:1192px;top:251px;width:600px;height:577px}
+.cover-mark img{animation:drift 1s cubic-bezier(.2,.7,.2,1) .1s both}
+.cover-txt{width:980px;height:824px;display:flex;flex-direction:column;justify-content:center}
+.cover-txt .lead{margin-top:36px}
+.cover-txt .small{margin-top:12px}
+.rule{width:980px;height:3px;background:#14180F;margin:22px 0 26px;transform-origin:left;animation:grow .9s cubic-bezier(.6,0,.2,1) .25s both}
+section.cierre{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cierre .ref{text-align:center;margin-top:64px}
+
+/* intro */
+.split{display:flex;align-items:center;gap:80px;height:792px}
+.col-txt{width:640px}
+.compare{display:flex;align-items:center;gap:24px}
+.cmp{width:420px}
+.frame{border-radius:20px;overflow:hidden;line-height:0}
+.cap{font-size:24px;color:#4A5545;margin-top:16px;text-align:center}
+
+/* naturaleza */
+.dark-grid{position:absolute;right:-220px;bottom:-380px;opacity:.14;animation:fade 1.4s ease both}
+.statement{width:1400px;font-size:72px;margin:0 0 72px}
+.trio{display:flex;gap:32px}
+.pill{flex:1;border:2px solid #5AA83F;border-radius:24px;padding:32px 40px}
+.pk{font-family:'Archivo',Arial,sans-serif;font-size:44px;font-weight:800;color:#8FD16F}
+.pv{font-size:26px;color:#C9D8C2;margin-top:8px}
+
+/* lineas */
+.cards{display:flex;gap:48px;margin-top:24px}
+.card{flex:1;background:#F6F5F1;border-radius:24px;padding:40px}
+.card h3{margin:28px 0 12px}
+.ic{line-height:0}
+.note{font-size:24px;font-style:italic;color:#4A5545;margin-top:32px}
+
+/* clasificacion */
+.fam{display:flex;gap:64px;margin-top:24px}
+.famc{flex:1}
+.famc .frame{width:340px;height:340px}
+.tag{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2F6E22;margin:28px 0 6px}
+.famc h3{font-size:44px;margin:0 0 12px}
+
+/* overview */
+.tiles{display:grid;grid-template-columns:repeat(6,250px);gap:28px 32px;margin-top:16px}
+.tile{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.tframe{width:200px;height:200px;border-radius:14px;overflow:hidden;line-height:0}
+.tl{font-size:24px;color:#C9D8C2;margin-top:12px}
+.tl b{color:#8FD16F}
+
+/* type slides */
+.type{display:flex;align-items:center;gap:96px;height:792px}
+.diagram{width:720px;height:720px;border-radius:28px;background:#E4DFD5;display:flex;align-items:center;justify-content:center}
+.paper .diagram{background:#F6F5F1}
+.info{flex:1}
+.num{font-family:'Archivo',Arial,sans-serif;font-size:120px;font-weight:900;line-height:1;color:#3E8A2E;margin:0 0 20px}
+.num .of{font-size:44px;font-weight:400;color:#6E7868}
+.ej{margin-top:40px;background:#DDEBD3;border-left:8px solid #3E8A2E;border-radius:0 18px 18px 0;padding:24px 32px}
+.paper .ej{background:#F6F5F1}
+.ek{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2F6E22;margin:0 0 6px}
+.et{font-size:32px;line-height:1.35;color:#14180F}
+
+/* quiz */
+.quiz{display:flex;gap:80px;margin-top:36px;justify-content:center}
+.qc{width:420px}
+.qc .frame{width:420px;height:420px}
+.qn{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:900;color:#14180F;margin-top:14px}
+.qa{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:800;color:#2F6E22}
+
+/* resumen */
+.big{width:1560px;margin:0 0 48px;line-height:1.02}
+.accent .lead{width:1300px}
+
+/* consejo */
+.steps{display:flex;gap:56px;margin-top:56px}
+.step{flex:1;border-top:6px solid #3E8A2E;padding-top:32px}
+.sn{font-family:'Archivo',Arial,sans-serif;font-size:120px;font-weight:900;line-height:1;color:#3E8A2E;margin-bottom:16px}
+.step h3{font-size:44px;margin:0 0 16px}
+
+/* refuerzo: flip cards */
+.flips{display:flex;gap:48px;margin-top:8px}
+.flip{position:relative;width:522px;height:560px;box-sizing:border-box;background:#ECE8DF;border-radius:28px;padding:40px}
+.qsvg{width:240px;height:240px;border-radius:16px;overflow:hidden;line-height:0;margin-bottom:24px}
+.qtxt{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:800;line-height:1.25}
+.qbig{font-family:'Archivo',Arial,sans-serif;font-size:44px;font-weight:800;line-height:1.2}
+.hint{position:absolute;left:40px;bottom:36px;width:442px;font-size:24px;color:#5B6656}
+.back{position:absolute;left:0;top:0;width:522px;height:560px;box-sizing:border-box;background:#2F6E22;border-radius:28px;padding:40px;color:#F6F5F1}
+.back .eyebrow{color:#CDEBB8}
+.ans{font-family:'Archivo',Arial,sans-serif;font-size:56px;font-weight:900;line-height:1.05;margin:8px 0 28px}
+.why{font-size:26px;line-height:1.45;color:#E6F0DF}
+.back.fragment{opacity:0;transform:perspective(1400px) rotateY(-95deg);transform-origin:center;transition:opacity .25s ease,transform .6s cubic-bezier(.3,1.3,.5,1)}
+.back.fragment.visible{opacity:1;transform:none}
+
+/* reglas + centro */
+.split2{display:flex;align-items:center;gap:80px;height:792px}
+.col-l{flex:1}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rule-chip{background:#ECE8DF;border-radius:16px;padding:18px 22px;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.rule-chip p{font-size:26px;line-height:1.3}
+.rule-chip b{color:#2F6E22;margin-right:6px}
+.imgframe{background:#FBFBF8;border-radius:28px;padding:24px;line-height:0}
+.imgframe.wide{padding:16px 132px}
+.csteps{display:flex;gap:48px;margin-top:28px}
+.csteps p{flex:1;font-size:26px;line-height:1.4;color:#3F4A3A}
+.csteps b{font-family:'Archivo',Arial,sans-serif;color:#3E8A2E;font-size:32px;margin-right:8px}
+
+/* actividad + ejemplos */
+.fmt{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:700;color:#8FD16F;margin-top:48px}
+.exs{display:flex;gap:64px;margin-top:8px;justify-content:center}
+.exc img{border-radius:20px}
+
+/* ===== ESTRENO additions ===== */
+.agenda{display:flex;gap:32px;margin-top:40px}
+.ag{flex:1;background:#ECE8DF;border-radius:24px;padding:36px 36px 40px}
+.ag .t{font-family:'Archivo',Arial,sans-serif;font-size:72px;font-weight:900;line-height:1;color:#2F6E22}
+.ag .u{font-size:24px;color:#5B6656;margin:4px 0 20px}
+.ag h3{margin:0 0 10px}
+.ag p.d{font-size:26px;line-height:1.4;color:#3F4A3A}
+.pieces{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:40px}
+.pc{background:#F6F5F1;border-radius:24px;padding:32px 28px;border-top:8px solid #3E8A2E}
+.pc .k{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2F6E22}
+.pc h3{margin:14px 0 12px}
+.pc p.d{font-size:24px;line-height:1.4;color:#3F4A3A}
+.pc .ic{margin-bottom:18px}
+.marquee{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+.tk{position:relative;background:#173A19;border:2px solid #3E8A2E;border-radius:20px;padding:28px 28px 32px;min-height:250px;box-sizing:border-box}
+.tk .n{font-family:'Archivo',Arial,sans-serif;font-size:72px;font-weight:900;line-height:1;color:#8FD16F}
+.tk h3{font-size:30px;color:#F3F1EA;margin:14px 0 0;line-height:1.2}
+.tk p.s{font-size:24px;color:#B5C7AE;margin-top:8px}
+.tl-row{display:flex;gap:0;margin-top:56px;align-items:stretch}
+.tl{flex:1;border-top:8px solid #3E8A2E;padding:28px 24px 0 0}
+.tl.off{border-top:8px dashed #B9B3A6}
+.tl .dt{font-family:'Archivo',Arial,sans-serif;font-size:44px;font-weight:900;line-height:1;color:#14180F}
+.tl.off .dt{color:#8A877E}
+.tl .wk{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2F6E22;margin:12px 0 10px}
+.tl.off .wk{color:#8A877E}
+.tl p.d{font-size:24px;line-height:1.4;color:#3F4A3A;padding-right:8px}
+.dels{display:flex;gap:40px;margin-top:40px}
+.del{flex:1;background:#F6F5F1;border-radius:28px;padding:40px}
+.del .pct{font-family:'Archivo',Arial,sans-serif;font-size:120px;font-weight:900;line-height:1;color:#3E8A2E}
+.del .when{font-family:'Archivo',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5B6656;margin:12px 0 18px}
+.del ul{margin:0;padding-left:28px}
+.del li{font-size:26px;line-height:1.45;color:#3F4A3A;margin-bottom:6px}
+.hats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.hat{border-radius:24px;padding:28px 32px;min-height:170px;box-sizing:border-box}
+.hat h3{font-size:32px;margin:0 0 10px}
+.hat p{font-size:24px;line-height:1.4}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.role{background:#ECE8DF;border-radius:20px;padding:24px 28px}
+.role h3{font-size:30px;color:#2F6E22;margin:0 0 6px}
+.role p{font-size:24px;line-height:1.4;color:#3F4A3A}
+.bignum{font-family:'Archivo',Arial,sans-serif;font-size:220px;font-weight:900;line-height:.9;color:#8FD16F}
+.statgrid{display:flex;gap:80px;align-items:flex-end;margin-top:40px}
+.stat p.l{font-size:28px;color:#C9D8C2;margin-top:10px}
+.task{display:flex;gap:28px;margin-top:40px}
+.tsk{flex:1;border:2px solid #5AA83F;border-radius:24px;padding:32px 36px}
+.tsk .pk{font-size:40px}
+.anat{display:flex;gap:96px;align-items:center;height:792px}
+.lbls{flex:1}
+.lb{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
+.lb .b{flex:none;width:52px;height:52px;border-radius:26px;background:#3E8A2E;color:#F6F5F1;font-family:'Archivo',Arial,sans-serif;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.lb h3{font-size:32px;margin:0 0 4px}
+.lb p{font-size:24px;line-height:1.4;color:#3F4A3A}
+.trail{margin-top:48px}
+.bar{display:flex;height:120px;border-radius:20px;overflow:hidden}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 28px;box-sizing:border-box}
+.seg p.a{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:800}
+.seg p.b{font-size:24px}
+.ticks{display:flex;margin-top:12px}
+.ticks p{font-size:24px;color:#5B6656}
+.sb{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:40px}
+.vi .fr{height:300px;border:3px solid #14180F;border-radius:14px;background:#FBFBF8;display:flex;align-items:center;justify-content:center}
+.vi .fr p{font-family:'Archivo',Arial,sans-serif;font-size:44px;font-weight:900;color:#B9B3A6}
+.vi h3{font-size:26px;margin:14px 0 4px}
+.vi p.d{font-size:24px;line-height:1.35;color:#3F4A3A}
+.yt{display:flex;gap:40px;margin-top:48px}
+.ys{flex:1;border-top:6px solid #3E8A2E;padding-top:28px}
+.ys .sn{font-size:96px}
+.ys h3{font-size:36px;margin:0 0 12px}
+.ys p{font-size:26px;line-height:1.4;color:#3F4A3A}
+.cmp2{display:flex;gap:64px;margin-top:32px;justify-content:center}
+.cmp2 .box{width:640px}
+.cmp2 .pane{height:420px;border-radius:24px;background:#F6F5F1;display:flex;align-items:center;justify-content:center}
+.verdict{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:800;margin-top:18px}
+.verdict.no{color:#A33A2A}
+.verdict.si{color:#2F6E22}
+.vd{font-size:26px;line-height:1.4;color:#3F4A3A;margin-top:6px}
+
+.syn{display:flex;gap:40px;margin-top:40px}
+.syc{flex:1;background:#F6F5F1;border-radius:28px;padding:36px 40px}
+.syc .pane{height:300px;display:flex;align-items:center;justify-content:center;background:#FBFBF8;border-radius:18px}
+.syc h3{font-size:44px;margin:28px 0 10px}
+.syc p.d{font-size:26px;line-height:1.4;color:#3F4A3A}
+.ratio{display:flex;height:96px;border-radius:18px;overflow:hidden;margin:8px 0 12px}
+.ratio div{display:flex;align-items:center;padding:0 28px}
+.ratio p{font-family:'Archivo',Arial,sans-serif;font-size:32px;font-weight:800}
+.chk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.ck{display:flex;gap:18px;align-items:flex-start;background:#ECE8DF;border-radius:18px;padding:22px 26px}
+.ck .bx{flex:none;width:36px;height:36px;border:4px solid #3E8A2E;border-radius:8px;box-sizing:border-box;margin-top:2px}
+.ck p{font-size:26px;line-height:1.35}
+.quote{font-family:'Archivo',Arial,sans-serif;font-size:96px;font-weight:900;line-height:1.05;width:1500px;margin:0 0 36px}
+.rolesb{gap:28px;margin-top:48px}
+.rolesb .role{padding:36px 40px}
+.rolesb .role h3{font-size:44px;margin-bottom:10px}
+.rolesb .role p{font-size:28px}
+.chk{gap:24px;margin-top:48px}
+.chk .ck{padding:32px 32px}
+.chk .ck p{font-size:30px}
+.chk .ck .bx{width:40px;height:40px}
+
+/* ---- controles ---- */
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;color:#E6F0DF;font:500 14px 'Inter',Arial,sans-serif;opacity:0;transition:opacity .25s}
+.bar:hover,.bar.show{opacity:1;background:linear-gradient(transparent,rgba(5,15,6,.85))}
+.bar a,.bar button{color:#E6F0DF;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:8px 14px;font:600 14px 'Inter',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.22)}
+.bar .mid{display:flex;align-items:center;gap:10px}
+#prog{position:fixed;left:0;top:0;height:4px;background:#8FD16F;transition:width .3s}
+</style></head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade">
+<div class="cover-bg"><svg viewBox="0 0 800 1080" width="800" height="1080" aria-label="Retícula decorativa"><g stroke="#CFCAC0" stroke-width="1.5"><line x1="40" y1="0" x2="40" y2="1080"/><line x1="110" y1="0" x2="110" y2="1080"/><line x1="230" y1="0" x2="230" y2="1080"/><line x1="300" y1="0" x2="300" y2="1080"/><line x1="420" y1="0" x2="420" y2="1080"/><line x1="520" y1="0" x2="520" y2="1080"/><line x1="600" y1="0" x2="600" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="760" y1="0" x2="760" y2="1080"/><line x1="-840" y1="0" x2="240" y2="1080"/><line x1="240" y1="0" x2="-840" y2="1080"/><line x1="-700" y1="0" x2="380" y2="1080"/><line x1="380" y1="0" x2="-700" y2="1080"/><line x1="-560" y1="0" x2="520" y2="1080"/><line x1="520" y1="0" x2="-560" y2="1080"/><line x1="-420" y1="0" x2="660" y2="1080"/><line x1="660" y1="0" x2="-420" y2="1080"/><line x1="-280" y1="0" x2="800" y2="1080"/><line x1="800" y1="0" x2="-280" y2="1080"/><line x1="-140" y1="0" x2="940" y2="1080"/><line x1="940" y1="0" x2="-140" y2="1080"/><line x1="0" y1="0" x2="1080" y2="1080"/><line x1="1080" y1="0" x2="0" y2="1080"/><line x1="140" y1="0" x2="1220" y2="1080"/><line x1="1220" y1="0" x2="140" y2="1080"/><line x1="280" y1="0" x2="1360" y2="1080"/><line x1="1360" y1="0" x2="280" y2="1080"/><line x1="420" y1="0" x2="1500" y2="1080"/><line x1="1500" y1="0" x2="420" y2="1080"/><line x1="560" y1="0" x2="1640" y2="1080"/><line x1="1640" y1="0" x2="560" y2="1080"/><line x1="700" y1="0" x2="1780" y2="1080"/><line x1="1780" y1="0" x2="700" y2="1080"/><line x1="840" y1="0" x2="1920" y2="1080"/><line x1="1920" y1="0" x2="840" y2="1080"/><line x1="980" y1="0" x2="2060" y2="1080"/><line x1="2060" y1="0" x2="980" y2="1080"/><line x1="1120" y1="0" x2="2200" y2="1080"/><line x1="2200" y1="0" x2="1120" y2="1080"/><line x1="1260" y1="0" x2="2340" y2="1080"/><line x1="2340" y1="0" x2="1260" y2="1080"/><line x1="1400" y1="0" x2="2480" y2="1080"/><line x1="2480" y1="0" x2="1400" y2="1080"/><line x1="1540" y1="0" x2="2620" y2="1080"/><line x1="2620" y1="0" x2="1540" y2="1080"/></g></svg></div>
+<div class="cover-mark r1"><img src="../img/logo.png" alt="Logo de Técnicas de Composición Visual" style="width:600px;height:577px"></div>
+<div class="cover-txt">
+<p class="eyebrow r1">ESTRENO · Semana 2 de proyecto</p>
+<h1 class="thin r2">Consejos para</h1>
+<div class="rule"></div>
+<h1 class="r3">el estreno</h1>
+<p class="lead r4">PDF, campaña y TED Talk</p>
+</div>
+
+</section>
+<section id="hoy" class="foot">
+<h2 class="r2">Tres consejos para la entrega final</h2>
+<div class="agenda"><div class="ag r2"><p class="t">01</p><p class="u">consejo</p><h3>El PDF</h3><p class="d">Menos es más: síntesis gráfica y mostrar, no contar.</p></div><div class="ag r3"><p class="t">02</p><p class="u">consejo</p><h3>La campaña</h3><p class="d">Todo comunica: su estreno es una marca.</p></div><div class="ag r4"><p class="t">03</p><p class="u">consejo</p><h3>La TED Talk</h3><p class="d">Contar una historia y pararse bien en escena.</p></div></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 02</p></div>
+
+</section>
+<section id="menos" class="dark foot vc">
+<div class="dark-grid"><img src="../img/logo.png" alt="" style="width:760px;height:731px"></div>
+<p class="eyebrow r1">Consejo 01 · El PDF</p>
+<h1 class="big r2" style="color:#F3F1EA">Menos es más.</h1>
+<p class="lead r3" style="width:1300px">La frase es de Mies van der Rohe. La síntesis gráfica quita los detalles que sobran para que el mensaje llegue rápido y claro.</p>
+<div class="footer light"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 03</p></div>
+
+</section>
+<section id="sintesis" class="paper foot">
+<p class="eyebrow r1">Consejo 01 · El PDF</p>
+<h2 class="r2">Elijan una familia estilográfica y no la cambien</h2>
+<div class="syn"><div class="syc r2"><div class="pane"><svg viewBox="0 0 260 240" width="260" height="240" aria-label="Hoja dibujada con síntesis de línea" role="img"><g><path d="M60 200 Q60 60 200 40 Q190 180 60 200 Z" fill="none" stroke="#2F6E22" stroke-width="8" stroke-linejoin="round"/><path d="M60 200 L170 80" stroke="#2F6E22" stroke-width="8" stroke-linecap="round"/></g></svg></div><h3>De línea</h3><p class="d">El contorno lo dice todo; el grosor puede variar.</p></div><div class="syc r3"><div class="pane"><svg viewBox="0 0 260 240" width="260" height="240" aria-label="Hoja dibujada con síntesis de plano" role="img"><g><path d="M60 200 Q60 60 200 40 Q190 180 60 200 Z" fill="#2F6E22"/><path d="M60 200 L170 80" stroke="#FBFBF8" stroke-width="8" stroke-linecap="round"/></g></svg></div><h3>De plano</h3><p class="d">Bloques de relleno, sin contorno.</p></div><div class="syc r4"><div class="pane"><svg viewBox="0 0 260 240" width="260" height="240" aria-label="Hoja dibujada con síntesis combinada" role="img"><g><path d="M60 200 Q60 60 200 40 Q190 180 60 200 Z" fill="none" stroke="#2F6E22" stroke-width="8" stroke-linejoin="round"/><path d="M60 200 Q120 120 200 40 Q190 180 60 200 Z" fill="#2F6E22"/><path d="M60 200 L170 80" stroke="#2F6E22" stroke-width="8" stroke-linecap="round"/></g></svg></div><h3>Combinada</h3><p class="d">Línea y relleno juntos en el mismo ícono.</p></div></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 04</p></div>
+
+</section>
+<section id="familia" class="paper foot">
+<p class="eyebrow r1">Consejo 01 · El PDF</p>
+<h2 class="r2">Sus íconos son una familia iconográfica</h2>
+<div class="steps"><div class="step r3"><p class="sn">01</p><h3>Estilo consistente</h3><p class="lead">Misma forma, grosor de línea, nivel de detalle y perspectiva.</p></div><div class="step r4"><p class="sn">02</p><h3>Unidad temática</h3><p class="lead">Todos hablan del mismo tema y se ven relacionados.</p></div><div class="step r5"><p class="sn">03</p><h3>Reconocimiento rápido</h3><p class="lead">Se entienden de un vistazo y se asocian con su campaña.</p></div></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 05</p></div>
+
+</section>
+<section id="muestra" class="foot">
+<div class="split2">
+<div class="col-l">
+<p class="eyebrow r1">Consejo 01 · El PDF</p>
+<h2 class="r2">Muestren, no cuenten</h2>
+<div class="ratio r3"><div style="width:60%;background:#2F6E22;color:#F6F5F1"><p>60 % gráfico</p></div><div style="width:40%;background:#ECE8DF;color:#14180F"><p>40 % texto</p></div></div>
+<div class="ej fragment"><p class="ek">Una idea por página</p><p class="et">Un título, una gráfica hecha por ustedes y 2 o 3 líneas que la expliquen.</p></div>
+<div class="ej fragment"><p class="ek">BUENA MEZCLA eN SU JUSTA MEDIDA</p><p class="et">Si la gráfica necesita un párrafo largo para entenderse, hay que replantear la idea.</p></div>
+</div>
+<div class="imgframe r3"><svg viewBox="0 0 400 520" width="400" height="520" aria-label="Esquema de una página del PDF: título, gráfica grande y pocas líneas de texto" role="img"><rect width="400" height="520" fill="#FBFBF8"/><rect x="30" y="30" width="220" height="30" rx="4" fill="#14180F"/><rect x="30" y="84" width="340" height="300" rx="14" fill="#2F6E22"/><circle cx="200" cy="234" r="70" fill="#E8C547"/><rect x="30" y="410" width="340" height="14" rx="4" fill="#B9B3A6"/><rect x="30" y="436" width="300" height="14" rx="4" fill="#B9B3A6"/><rect x="30" y="462" width="200" height="14" rx="4" fill="#B9B3A6"/></svg></div>
+</div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 06</p></div>
+
+</section>
+<section id="rand" class="accent foot">
+<div class="r1" style="position:absolute;left:1376px;width:420px;height:260px;top:31px"><svg viewBox="0 0 420 260" width="420" height="260" aria-label="Ilustración de las piezas de la campaña: póster, tráiler en un teléfono, PDF y sticker" role="img" style="transform:translate(47px, 260px)">
+<g transform="rotate(-8 90 140)"><rect x="30" y="30" width="120" height="180" rx="8" fill="#F6F5F1"/><circle cx="90" cy="95" r="34" fill="#E4572E"/><rect x="48" y="150" width="84" height="12" rx="3" fill="#14180F"/><rect x="48" y="172" width="56" height="8" rx="3" fill="#B9B3A6"/></g>
+<rect x="170" y="40" width="96" height="176" rx="18" fill="#14180F"/><rect x="180" y="58" width="76" height="132" rx="6" fill="#3E8A2E"/><polygon points="208,104 208,144 238,124" fill="#F6F5F1"/>
+<g transform="rotate(7 330 120)"><rect x="284" y="44" width="104" height="140" rx="6" fill="#CDEBB8"/><rect x="298" y="60" width="60" height="10" rx="3" fill="#14180F"/><rect x="298" y="80" width="76" height="50" rx="4" fill="#2F6E22"/><rect x="298" y="142" width="70" height="7" rx="3" fill="#8A877E"/><rect x="298" y="156" width="52" height="7" rx="3" fill="#8A877E"/></g>
+<circle cx="360" cy="212" r="34" fill="#E8C547"/><polygon points="360,190 380,228 340,228" fill="#14180F"/>
+</svg></div>
+<p class="eyebrow r1" style="translate:0 -57px">Consejo 02 · La campaña</p>
+<p class="quote r2" style="width:1347px;font-size:86px;translate:0 -57px;box-sizing:border-box" data-fit="grow">“El diseño es el embajador silencioso de tu marca.”</p>
+<p class="lead r3" data-fit="shrink" style="text-align:right;width:1179px;min-height:60px;translate:0 -64px;box-sizing:border-box;flex:0 0 auto">Paul Rand.&nbsp;</p>
+<p data-fit="grow" class="lead r3" style="flex:0 0 auto;font-family:Inter, Arial, sans-serif;line-height:1.45;margin:0;width:1471px;font-size:50px;translate:0 57px;box-sizing:border-box">Su estreno también es una marca: el póster, el tráiler, el PDF y el POP hablan por ustedes antes de que digan una palabra.</p>
+<div class="footer light"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 07</p></div>
+
+</section>
+<section id="triangulo" class="foot">
+<div class="anat">
+<div class="imgframe r1"><svg viewBox="0 0 560 520" width="560" height="520" aria-label="Triángulo del branding: comunicar, diferenciar y reconocer" role="img">
+<polygon points="280,60 500,440 60,440" fill="none" stroke="#2F6E22" stroke-width="6"/>
+<g><circle cx="280" cy="60" r="46" fill="#2F6E22"/><text x="263" y="76" font-family="Archivo" font-weight="900" font-size="44" fill="#F6F5F1">1</text></g>
+<g><circle cx="500" cy="440" r="46" fill="#2F6E22"/><text x="483" y="456" font-family="Archivo" font-weight="900" font-size="44" fill="#F6F5F1">2</text></g>
+<g><circle cx="60" cy="440" r="46" fill="#2F6E22"/><text x="43" y="456" font-family="Archivo" font-weight="900" font-size="44" fill="#F6F5F1">3</text></g>
+</svg></div>
+<div class="lbls"><p class="eyebrow r1">Consejo 02 · La campaña</p><h2 class="r2">El triángulo del branding</h2><div class="lb fragment"><div class="b">1</div><div><h3>Comunicar</h3><p>El color y la forma justifican la emoción de su tema.</p></div></div><div class="lb fragment"><div class="b">2</div><div><h3>Diferenciar</h3><p>Un símbolo propio que no se confunde con otro grupo.</p></div></div><div class="lb fragment"><div class="b">3</div><div><h3>Reconocer</h3><p>Simple y coherente: se identifica de un vistazo en el campus.</p></div></div></div>
+</div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 08</p></div>
+
+</section>
+<section id="todo" class="foot">
+<p class="eyebrow r1">Consejo 02 · La campaña</p>
+<h2 class="r2">Todo comunica: cada decisión tiene un por qué</h2>
+<div class="roles rolesb"><div class="role fragment"><h3>Nombre</h3><p>¿Dice algo del tema?</p></div><div class="role fragment"><h3>Colores</h3><p>¿Qué emoción eligieron expresar y por qué?</p></div><div class="role fragment"><h3>Tipografía</h3><p>¿Se lee a 2 metros?</p></div><div class="role fragment"><h3>Elementos</h3><p>¿Íconos y gráficas de la misma familia?</p></div><div class="role fragment"><h3>Estilo</h3><p>¿Póster, tráiler, PDF y POP se ven iguales?</p></div><div class="role fragment"><h3>Historia</h3><p>¿Todo cuenta lo mismo?</p></div></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 09</p></div>
+
+</section>
+<section id="historia" class="foot">
+<p class="eyebrow r1">Consejo 03 · La TED Talk</p>
+<h2 class="r2">15 minutos contados como una historia</h2>
+<div class="trail r3">
+<div class="bar">
+<div class="seg" style="width:14%;background:#E4572E;color:#14180F;padding:0 20px"><p class="a">Acto 1</p><p class="b">Érase una vez…</p></div>
+<div class="seg" style="width:32%;background:#2F6E22;color:#F6F5F1"><p class="a">Acto 2 · La jornada</p><p class="b">Los conceptos, con ejemplos de la vida diaria.</p></div>
+<div class="seg" style="width:14%;background:#14180F;color:#F3F1EA;padding:0 20px"><p class="a">Acto 3</p><p class="b">El cambio</p></div>
+<div class="seg" style="width:20%;background:#ECE8DF;color:#14180F"><p class="a">Dinámica</p><p class="b">Con el POP</p></div>
+<div class="seg" style="width:20%;background:#D9D3C7;color:#14180F"><p class="a">Preguntas</p><p class="b">A cualquiera</p></div>
+</div>
+<div class="ticks"><p style="width:14%">0</p><p style="width:32%">2 min</p><p style="width:14%">7 min</p><p style="width:20%">9 min</p><p style="width:16%">12 min</p><p>15</p></div>
+</div>
+<div class="ej fragment" style="margin-top:40px"><p class="ek">El acto 3</p><p class="et">Qué ve distinto el público ahora, y un llamado a la acción:&nbsp;<br>Ejemplo: “la próxima vez que veas un póster, busca su retícula”.</p></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 10</p></div>
+
+</section>
+<section id="escenario" class="dark foot">
+<div class="split2" style="height:792px;gap:72px"><div class="col-l"><p class="eyebrow r1">Consejo 03 · La TED Talk</p><h2 class="r2">En el escenario</h2><div class="hats" style="grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px"><div class="pill fragment"><p class="pk">Contacto visual</p><p class="pv">Hablen al público, no a la pantalla.</p></div><div class="pill fragment"><p class="pk">Tono de voz</p><p class="pv">Ni muy alto ni muy bajo; que se escuche al fondo.</p></div><div class="pill fragment"><p class="pk">Manos relajadas</p><p class="pv">Sin brazos cruzados ni manos en los bolsillos.</p></div><div class="pill fragment"><p class="pk">Todos preparados</p><p class="pv">Cualquier integrante puede recibir una pregunta.</p></div></div></div><div class="r3" style="flex:none;width:560px;height:600px;border-radius:28px;overflow:hidden;line-height:0"><svg viewBox="0 0 560 600" width="560" height="600" aria-label="Ilustración de una persona dando una charla en un escenario, con un foco de luz y público" role="img">
+<rect width="560" height="600" fill="#173A19"/>
+<polygon points="250,0 310,0 450,470 110,470" fill="#F6F5F1" opacity=".12"/>
+<rect x="60" y="70" width="200" height="130" rx="10" fill="#0F2A12" stroke="#3E8A2E" stroke-width="4"/><circle cx="160" cy="135" r="34" fill="#E4572E"/>
+<ellipse cx="300" cy="460" rx="190" ry="44" fill="#E4572E"/>
+<circle cx="300" cy="230" r="34" fill="#E8C547"/>
+<path d="M258 300 Q258 270 300 270 Q342 270 342 300 L342 400 L258 400 Z" fill="#3E8A2E"/>
+<rect x="264" y="398" width="28" height="62" rx="10" fill="#14180F"/><rect x="308" y="398" width="28" height="62" rx="10" fill="#14180F"/>
+<path d="M340 296 L390 250" stroke="#3E8A2E" stroke-width="22" stroke-linecap="round"/><circle cx="394" cy="246" r="13" fill="#E8C547"/>
+<path d="M262 300 L236 360" stroke="#3E8A2E" stroke-width="22" stroke-linecap="round"/>
+<g fill="#0B1F0D"><circle cx="70" cy="560" r="34"/><circle cx="160" cy="572" r="36"/><circle cx="250" cy="560" r="34"/><circle cx="340" cy="574" r="36"/><circle cx="430" cy="560" r="34"/><circle cx="515" cy="572" r="34"/></g>
+</svg></div></div>
+<div class="footer light"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 11</p></div>
+
+</section>
+<section id="checklist" class="foot">
+<p class="eyebrow r1">Antes del 20 o el 27 de enero</p>
+<h2 class="r2">Checklist del estreno</h2>
+<div class="chk"><div class="ck rule-chip" style="animation-delay:0.20s"><div class="bx"></div><p>PDF de 8 a 12 páginas, 60 % gráfico</p></div><div class="ck rule-chip" style="animation-delay:0.26s"><div class="bx"></div><p>Íconos de una sola familia</p></div><div class="ck rule-chip" style="animation-delay:0.32s"><div class="bx"></div><p>Gráficas hechas por ustedes</p></div><div class="ck rule-chip" style="animation-delay:0.38s"><div class="bx"></div><p>20 unidades de POP listas</p></div><div class="ck rule-chip" style="animation-delay:0.44s"><div class="bx"></div><p>Charla ensayada en 9 minutos</p></div><div class="ck rule-chip" style="animation-delay:0.50s;background:#8fd16f"><div class="bx"></div><p>Todos saben responder</p></div><div class="ck rule-chip" style="animation-delay:0.56s"><div class="bx"></div><p>PDF listo para compartir</p></div><div class="ck rule-chip" style="animation-delay:0.62s"><div class="bx"></div><p>Asistir a la otra función</p></div><div class="ck rule-chip" style="animation-delay:0.68s"><div class="bx"></div><p>Llenar la ficha de crítica del otro turno</p></div></div>
+<div class="footer"><div class="fl"><img src="../img/logo.png" alt="Logo de la materia" style="width:44px;height:42px"><p>Técnicas de Composición Visual</p></div><p>ESTRENO · 12</p></div>
+
+</section>
+<section id="cierre" class="cierre">
+<div class="cover-bg"><svg viewBox="0 0 800 1080" width="800" height="1080" aria-label="Retícula decorativa"><g stroke="#CFCAC0" stroke-width="1.5"><line x1="40" y1="0" x2="40" y2="1080"/><line x1="110" y1="0" x2="110" y2="1080"/><line x1="230" y1="0" x2="230" y2="1080"/><line x1="300" y1="0" x2="300" y2="1080"/><line x1="420" y1="0" x2="420" y2="1080"/><line x1="520" y1="0" x2="520" y2="1080"/><line x1="600" y1="0" x2="600" y2="1080"/><line x1="700" y1="0" x2="700" y2="1080"/><line x1="760" y1="0" x2="760" y2="1080"/><line x1="-840" y1="0" x2="240" y2="1080"/><line x1="240" y1="0" x2="-840" y2="1080"/><line x1="-700" y1="0" x2="380" y2="1080"/><line x1="380" y1="0" x2="-700" y2="1080"/><line x1="-560" y1="0" x2="520" y2="1080"/><line x1="520" y1="0" x2="-560" y2="1080"/><line x1="-420" y1="0" x2="660" y2="1080"/><line x1="660" y1="0" x2="-420" y2="1080"/><line x1="-280" y1="0" x2="800" y2="1080"/><line x1="800" y1="0" x2="-280" y2="1080"/><line x1="-140" y1="0" x2="940" y2="1080"/><line x1="940" y1="0" x2="-140" y2="1080"/><line x1="0" y1="0" x2="1080" y2="1080"/><line x1="1080" y1="0" x2="0" y2="1080"/><line x1="140" y1="0" x2="1220" y2="1080"/><line x1="1220" y1="0" x2="140" y2="1080"/><line x1="280" y1="0" x2="1360" y2="1080"/><line x1="1360" y1="0" x2="280" y2="1080"/><line x1="420" y1="0" x2="1500" y2="1080"/><line x1="1500" y1="0" x2="420" y2="1080"/><line x1="560" y1="0" x2="1640" y2="1080"/><line x1="1640" y1="0" x2="560" y2="1080"/><line x1="700" y1="0" x2="1780" y2="1080"/><line x1="1780" y1="0" x2="700" y2="1080"/><line x1="840" y1="0" x2="1920" y2="1080"/><line x1="1920" y1="0" x2="840" y2="1080"/><line x1="980" y1="0" x2="2060" y2="1080"/><line x1="2060" y1="0" x2="980" y2="1080"/><line x1="1120" y1="0" x2="2200" y2="1080"/><line x1="2200" y1="0" x2="1120" y2="1080"/><line x1="1260" y1="0" x2="2340" y2="1080"/><line x1="2340" y1="0" x2="1260" y2="1080"/><line x1="1400" y1="0" x2="2480" y2="1080"/><line x1="2480" y1="0" x2="1400" y2="1080"/><line x1="1540" y1="0" x2="2620" y2="1080"/><line x1="2620" y1="0" x2="1540" y2="1080"/></g></svg></div>
+<img class="r1" src="../img/logo-wide.png" alt="Logo de Técnicas de Composición Visual" style="width:1050px;height:351px">
+<div class="ref r3">
+<p class="eyebrow">Nos vemos en el estreno</p>
+<p class="lead">Turno A: 20 de enero · Turno B: 27 de enero</p>
+<p class="small">Por: Andrea Cova · ¡Gracias!</p>
+</div>
+
+</section>
+</div>
+<div class="bar" id="bar">
+ <a href="../">← Volver</a>
+ <div class="mid"><button id="prev" aria-label="Anterior">‹</button><span id="count"></span><button id="next" aria-label="Siguiente">›</button></div>
+ <button id="fs">Pantalla completa</button>
+</div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];
+let i=0;
+const hashI=parseInt((location.hash.match(/slide-(\d+)/)||[])[1]);
+if(hashI>0&&hashI<=S.length)i=hashI-1;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+k+')';}
+function show(n,back){
+ S[i].classList.remove('cur');i=Math.max(0,Math.min(S.length-1,n));
+ const s=S[i];s.classList.add('cur');
+ s.querySelectorAll('.fragment').forEach(f=>f.classList.toggle('visible',!!back));
+ document.getElementById('count').textContent=(i+1)+' / '+S.length;
+ document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+ history.replaceState(null,'','#slide-'+(i+1));
+}
+function next(){const f=S[i].querySelector('.fragment:not(.visible)');if(f){f.classList.add('visible');return;}if(i<S.length-1)show(i+1);}
+function prev(){const v=[...S[i].querySelectorAll('.fragment.visible')];if(v.length){v[v.length-1].classList.remove('visible');return;}if(i>0)show(i-1,true);}
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}if(e.key==='f')fsT();});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;(e.clientX<innerWidth*0.3?prev:next)();});
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+function fsT(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+document.getElementById('fs').onclick=fsT;
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;});
+let t;addEventListener('mousemove',()=>{const b=document.getElementById('bar');b.classList.add('show');clearTimeout(t);t=setTimeout(()=>b.classList.remove('show'),1800);});
+addEventListener('hashchange',()=>{const n=parseInt((location.hash.match(/slide-(\d+)/)||[])[1]);if(n&&n-1!==i)show(n-1);});
+addEventListener('resize',fit);fit();S.forEach(s=>s.classList.remove('cur'));S[i].classList.add('cur');show(i);
+</script>
+</body></html>
